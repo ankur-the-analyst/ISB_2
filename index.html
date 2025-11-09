@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Ankur Madan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #e5e7eb;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+            padding: 96px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .hero-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .main-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 32px;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            padding: 20px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Topics Section */
+        .topics-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #9ca3af;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .topic-card {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(31, 41, 55, 0.8);
+        }
+
+        .topic-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 16px rgba(139, 92, 246, 0.3);
+        }
+
+        .topic-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .topic-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            margin-bottom: 12px;
+        }
+
+        .topic-description {
+            color: #9ca3af;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .learn-more {
+            color: #a78bfa;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #030712;
+            color: white;
+            padding: 48px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .footer p {
+            color: #6b7280;
+        }
+
+        /* Topic Detail Page */
+        .detail-page {
+            min-height: 100vh;
+            background: #0a0a0f;
+        }
+
+        .detail-header {
+            background: linear-gradient(90deg, #1e1b4b 0%, #581c87 100%);
+            color: white;
+            /* FIX: Static padding to prevent collapsing effect */
+            padding: 16px 24px; 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            /* Removed transition for static header */
+        }
+        
+        /* FIX: Ensure header content is aligned */
+        .detail-header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex; 
+            align-items: center; 
+            justify-content: flex-start;
+        }
+
+        /* FIX: Fix back button style and position it next to the title */
+        .back-button {
+            background: rgba(139, 92, 246, 0.3);
+            color: white;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            padding: 8px 16px; 
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-bottom: 0; 
+            transition: all 0.3s ease;
+            flex-shrink: 0; 
+        }
+
+        .back-button:hover {
+            background: rgba(139, 92, 246, 0.5);
+            border-color: rgba(139, 92, 246, 0.8);
+        }
+
+        /* FIX: Set the desired smaller title size statically */
+        .detail-title {
+            font-size: 1.75rem; 
+            font-weight: 700;
+            line-height: 1.3;
+            margin-left: 20px; 
+            flex-grow: 1; 
+        }
+        
+        /* Collapsed styles removed */
+
+        .hero-image {
+            max-width: 1280px;
+            margin: -32px auto 0;
+            padding: 0 24px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .detail-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .accordion-item {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            padding: 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-trigger:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .accordion-trigger svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 5000px;
+        }
+
+        .accordion-inner {
+            padding: 24px;
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        .accordion-inner p {
+            margin-bottom: 12px;
+        }
+
+        .accordion-inner ul {
+            margin: 16px 0;
+            list-style: none;
+        }
+
+        .accordion-inner li {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .accordion-inner li svg {
+            width: 20px;
+            height: 20px;
+            color: #34d399;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.2) 0%, rgba(180, 83, 9, 0.2) 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .example-label {
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-box {
+            background: rgba(37, 99, 235, 0.15);
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .note-box svg {
+            width: 20px;
+            height: 20px;
+            color: #60a5fa;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .note-box p {
+            color: #bfdbfe;
+        }
+
+        .conclusion-box {
+            background: rgba(16, 185, 129, 0.15);
+            border-left: 4px solid #10b981;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .conclusion-box svg {
+            width: 20px;
+            height: 20px;
+            color: #34d399;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .conclusion-box p {
+            color: #a7f3d0;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 24px;
+            background: linear-gradient(90deg, rgba(30, 58, 138, 0.3) 0%, rgba(88, 28, 135, 0.3) 100%);
+            border-radius: 12px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 120px;
+            padding: 16px;
+            background: rgba(31, 41, 55, 0.8);
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: #a78bfa;
+            font-weight: bold;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+            background: rgba(31, 41, 55, 0.6);
+            color: #d1d5db;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(31, 41, 55, 0.9);
+        }
+
+        .explore-more-btn {
+            background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+            color: white;
+            padding: 20px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            margin-top: 48px;
+        }
+
+        .explore-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5);
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .main-heading {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .detail-title {
+                /* FIX: Ensure smaller size on mobile */
+                font-size: 1.5rem; 
+                margin-left: 12px;
+            }
+            
+            .back-button {
+                padding: 6px 12px;
+                font-size: 0.875rem;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="landingPage">
+        <section class="hero-gradient">
+            <div class="hero-icon">
+                <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+            </div>
+            <h1 class="main-heading">ISB UNIT - 2</h1>
+            <p class="hero-description">
+            Explore the interactive learning modules with real-world examples on Strategy and Competitive Advantage.
+            </p>
+            <button class="btn-primary" onclick="scrollToTopics()">
+                Explore Topics
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </section>
+
+        <section class="topics-section" id="topics">
+            <div class="section-header">
+                <h2 class="section-title">Learning Modules</h2>
+                <p class="section-subtitle">Information Systems Strategy & Competitive Advantage</p>
+            </div>
+
+            <div class="topics-grid" id="topicsGrid"></div>
+        </section>
+
+        <footer class="footer">
+            <h3>Information System for Business</h3>
+            <p style="margin-bottom: 24px;">Start your journey in understanding Information Systems today</p>
+            <p style="font-size: 0.875rem;">© 2025 || Prof. Ankur Madan </p>
+        </footer>
+    </div>
+
+    <div id="topicDetailPage" class="detail-page hidden">
+        <div class="detail-header">
+            <div class="detail-header-content">
+                <button class="back-button" onclick="showLandingPage()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+                        <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+                    </svg>
+                    
+                </button>
+                <h1 class="detail-title" id="detailTitle"></h1>
+            </div>
+        </div>
+        <div class="hero-image" id="heroImageContainer"></div>
+        <div class="detail-content">
+            <div class="accordion" id="accordionContainer"></div>
+            <div class="center-text">
+              
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Topics Data
+        const topics = [
+            {
+                id: 'competing-information-age',
+                title: '1. Competing in the Information Age',
+                description: 'The role of IT as the main driver of business success.',
+                icon: 'cpu'
+            },
+            {
+                id: 'competitive-advantage',
+                title: '2. Competitive Advantage with IT',
+                description: 'Major IT-driven initiatives for business improvement.',
+                icon: 'network'
+            },
+            {
+                id: 'e-business-role',
+                title: '3. The Role of e-Business',
+                description: 'Using digital technologies for business processes and models.',
+                icon: 'globe'
+            },
+            {
+                id: 'porters-model',
+                title: '4. Porter’s Competitive Forces Model',
+                description: 'Analyzing industry competition and IT’s impact on the five forces.',
+                icon: 'database'
+            },
+            {
+                id: 'is-strategies',
+                title: '5. IS Strategies for Competitive Forces',
+                description: 'Firm strategies using Information Systems to gain an edge.',
+                icon: 'users'
+            },
+            {
+                id: 'value-chain',
+                title: '6. The Value Chain and Strategic IS',
+                description: 'How IS adds value across a company’s primary and support activities.',
+                icon: 'book'
+            }
+        ];
+
+        // Topic Content Data
+        const topicContent = {
+            'competing-information-age': {
+                title: '1. Competing in the Information Age',
+                image: 'https://images.unsplash.com/photo-1516110833969-ecc14aef7e4d?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> The Information Age is the current era where <b>information and technology (IT)</b> are the main drivers of business success—not just land, labor, or capital.',
+                            'Information has become a <b>strategic resource</b>.',
+                            'Businesses compete on how effectively they <b>collect, process, and use data</b> for decision-making.',
+                            'IT helps companies react faster to market changes, understand customers better, and innovate continuously.'
+                        ]
+                    },
+                    {
+                        heading: 'Real-life Example',
+                        type: 'example',
+                        content: [
+                            'Amazon uses customer data (browsing history, purchases, reviews) to:',
+                        ],
+                        bullets: [
+                            '<b>Recommend products</b> (personalization)',
+                            '<b>Predict future demand</b> (data analytics)',
+                            '<b>Optimize supply chain</b> (using AI and IoT)'
+                        ],
+                        conclusion: 'This gives Amazon a <b>competitive edge</b> over traditional retailers.'
+                    },
+                    {
+                        heading: 'Use Case',
+                        type: 'note',
+                        note: 'A clothing retailer uses <b>data analytics</b> to identify which colors or styles are trending, adjusts its inventory accordingly, and avoids overstock or stockouts.'
+                    }
+                ]
+            },
+            'competitive-advantage': {
+                title: '2. Major Business Initiatives: Gaining Competitive Advantage with IT',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> Companies adopt major <b>IT-driven initiatives</b> to improve performance, efficiency, and competitiveness.'
+                        ]
+                    },
+                    {
+                        heading: 'Key IT Initiatives',
+                        type: 'table',
+                        table: [
+                            { 'Initiative': '<b>Business Process Reengineering (BPR)</b>', 'Purpose': 'Redesign workflows for efficiency', 'Example': 'Ford reduced its accounts payable staff by 75% after automating processes.' },
+                            { 'Initiative': '<b>Customer Relationship Management (CRM)</b>', 'Purpose': 'Improve relationships with customers', 'Example': 'Salesforce CRM helps companies track and manage customer interactions.' },
+                            { 'Initiative': '<b>Supply Chain Management (SCM)</b>', 'Purpose': 'Optimize flow of goods and information', 'Example': 'Walmart uses real-time supplier data to reduce costs and stockouts.' },
+                            { 'Initiative': '<b>Enterprise Resource Planning (ERP)</b>', 'Purpose': 'Integrate all departments through a single system', 'Example': 'SAP ERP connects HR, finance, inventory, and sales in one platform.' },
+                            { 'Initiative': '<b>Knowledge Management (KM)</b>', 'Purpose': 'Capture and share organizational knowledge', 'Example': 'IBM Watson helps employees access organizational knowledge quickly.' }
+                        ]
+                    },
+                    {
+                        heading: 'Example: Domino’s Pizza',
+                        type: 'example',
+                        content: [
+                            'Domino’s Pizza transformed its business by using IT:',
+                        ],
+                        bullets: [
+                            'Online ordering and GPS delivery tracking',
+                            'Real-time customer feedback system'
+                        ],
+                        conclusion: 'Result: Faster deliveries, better customer satisfaction, and higher sales.'
+                    }
+                ]
+            },
+            'e-business-role': {
+                title: '3. The Role of e-Business in Business',
+                image: 'https://images.unsplash.com/photo-1551434674-8b6c8a3c8614?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> e-Business means using <b>internet and digital technologies</b> to perform business processes.',
+                            'It’s <b>broader than e-commerce</b> (which focuses only on buying/selling).',
+                            'e-Business covers marketing, customer service, supply chain, and internal operations.'
+                        ]
+                    },
+                    {
+                        heading: 'Types of e-Business Models',
+                        type: 'table',
+                        table: [
+                            { 'Model': '<b>B2C</b> (Business to Consumer)', 'Description': 'Sell directly to consumers', 'Example': 'Amazon, Myntra' },
+                            { 'Model': '<b>B2B</b> (Business to Business)', 'Description': 'Trade between companies', 'Example': 'Alibaba, IndiaMART' },
+                            { 'Model': '<b>C2C</b> (Consumer to Consumer)', 'Description': 'Consumers sell to each other', 'Example': 'OLX, eBay' },
+                            { 'Model': '<b>C2B</b> (Consumer to Business)', 'Description': 'Individuals offer products/services to businesses', 'Example': 'Freelancer, Upwork' }
+                        ]
+                    },
+                    {
+                        heading: 'Example: Flipkart',
+                        type: 'example',
+                        content: [
+                            'Flipkart uses e-business not just for sales but also for:',
+                        ],
+                        bullets: [
+                            'Supplier management',
+                            'Customer reviews',
+                            'Digital marketing',
+                            'Data analytics for recommendations'
+                        ]
+                    },
+                    {
+                        heading: 'Real-life Benefit',
+                        type: 'conclusion',
+                        conclusion: 'A small handicraft seller from Jaipur can now sell products worldwide through Etsy or Amazon—thanks to e-business.'
+                    }
+                ]
+            },
+            'porters-model': {
+                title: '4. Porter’s Competitive Forces Model',
+                image: 'https://images.unsplash.com/photo-1549497746-13a8d9b15858?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> Michael Porter proposed <b>five forces</b> that determine an industry\'s competitiveness.',
+                            'IT can be used to influence each of these forces.'
+                        ]
+                    },
+                    {
+                        heading: 'The Five Forces and IT Impact',
+                        type: 'table',
+                        table: [
+                            { 'Force': '<b>1. Threat of New Entrants</b>', 'Description': 'How easy is it for new firms to enter?', 'IT/IS Impact': 'High IT cost or strong digital brand can act as barrier', 'Example': 'Amazon’s huge IT infrastructure discourages new entrants' },
+                            { 'Force': '<b>2. Bargaining Power of Suppliers</b>', 'Description': 'Suppliers’ control over prices', 'IT/IS Impact': 'IT helps find alternative suppliers globally', 'Example': 'Apple uses global sourcing to manage supplier power' },
+                            { 'Force': '<b>3. Bargaining Power of Buyers</b>', 'Description': 'Buyers’ ability to influence prices', 'IT/IS Impact': 'CRM & personalization increase customer loyalty', 'Example': 'Netflix personalized recommendations retain users' },
+                            { 'Force': '<b>4. Threat of Substitute Products</b>', 'Description': 'Alternatives that can replace your product', 'IT/IS Impact': 'Innovation using IT keeps company ahead', 'Example': 'Spotify vs traditional music downloads' },
+                            { 'Force': '<b>5. Rivalry Among Competitors</b>', 'Description': 'Intensity of competition', 'IT/IS Impact': 'Real-time analytics for quick decision-making', 'Example': 'Uber vs Ola: Dynamic pricing using algorithms' }
+                        ]
+                    }
+                ]
+            },
+            'is-strategies': {
+                title: '5. Information System Strategies for Dealing with Competitive Forces',
+                image: 'https://images.unsplash.com/photo-1547481236-0567e7c11ff3?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> Firms use different <b>IS strategies</b> to reduce threats and enhance their position.'
+                        ]
+                    },
+                    {
+                        heading: 'Competitive Strategies using IS',
+                        type: 'table',
+                        table: [
+                            { 'Strategy': '<b>Cost Leadership</b>', 'Description': 'Use IT to reduce costs', 'Example': 'Walmart uses IT to minimize inventory cost' },
+                            { 'Strategy': '<b>Differentiation</b>', 'Description': 'Use IT to offer unique services', 'Example': 'Apple’s ecosystem of devices and apps' },
+                            { 'Strategy': '<b>Innovation</b>', 'Description': 'Use IT to launch new products/services', 'Example': 'Tesla’s over-the-air software updates' },
+                            { 'Strategy': '<b>Growth</b>', 'Description': 'Use IT to expand markets', 'Example': 'Uber using IT to scale globally' },
+                            { 'Strategy': '<b>Alliances</b>', 'Description': 'Use IT to create partnerships', 'Example': 'Airbnb uses IT to connect hosts and guests worldwide' }
+                        ]
+                    }
+                ]
+            },
+            'value-chain': {
+                title: '6. The Value Chain and Strategic Information Systems',
+                image: 'https://images.unsplash.com/photo-1521404325717-3d96c9c61c16?w=1200',
+                sections: [
+                    {
+                        heading: 'Concept',
+                        type: 'info',
+                        content: [
+                            '<b>Concept:</b> Michael Porter’s <b>Value Chain</b> explains how a company’s activities add value to a product or service.',
+                            'It consists of Primary Activities and Support Activities.'
+                        ]
+                    },
+                    {
+                        heading: 'Components',
+                        type: 'table',
+                        table: [
+                            { 'Type': '<b>Primary Activities</b>', 'Activities': 'Directly create value for customers', 'Example of IT Support': 'Inbound Logistics (Receiving & storing materials): <b>RFID tracking</b> of raw materials' },
+                            { 'Type': ' ', 'Activities': '- Operations (Converting inputs to outputs)', 'Example of IT Support': '<b>Robotics</b> in manufacturing' },
+                            { 'Type': ' ', 'Activities': '- Outbound Logistics (Distribution)', 'Example of IT Support': '<b>Real-time shipment tracking</b>' },
+                            { 'Type': ' ', 'Activities': '- Marketing & Sales (Promoting and selling)', 'Example of IT Support': '<b>Digital marketing, CRM tools</b>' },
+                            { 'Type': ' ', 'Activities': '- Service (After-sale support)', 'Example of IT Support': '<b>Chatbots, online feedback</b>' },
+                            { 'Type': '<b>Support Activities</b>', 'Activities': 'Enable and assist the primary functions', 'Example of IT Support': 'Firm Infrastructure (Finance, management, planning): <b>ERP systems</b>' },
+                            { 'Type': ' ', 'Activities': '- Human Resource Management (Recruiting & training)', 'Example of IT Support': '<b>HR portals, LMS</b>' },
+                            { 'Type': ' ', 'Activities': '- Technology Development (R&D, innovation)', 'Example of IT Support': '<b>Data analytics, AI tools</b>' },
+                            { 'Type': ' ', 'Activities': '- Procurement (Purchasing raw materials)', 'Example of IT Support': '<b>e-Procurement systems</b>' }
+                        ]
+                    },
+                    {
+                        heading: 'Example: Nike’s Strategic IS',
+                        type: 'example',
+                        content: [
+                            'Nike’s Value Chain uses IS strategically:',
+                        ],
+                        bullets: [
+                            'Sensors track customer shoe usage (Data collection)',
+                            'Manufacturing uses automation (Efficiency)',
+                            'Customers design custom shoes online (Personalization)'
+                        ],
+                        conclusion: 'Result: Strong brand loyalty and operational excellence.'
+                    }
+                ]
+            }
+        };
+
+        // Icon SVG paths - keeping the original icons for consistency
+        const icons = {
+            book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+            database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+            globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+            cpu: '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+            users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+            network: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 12V8"/><path d="M12 16v-4h-2"/><path d="M12 12h2"/>'
+        };
+
+        // Initialize landing page
+        function initLandingPage() {
+            const grid = document.getElementById('topicsGrid');
+            grid.innerHTML = ''; // Clear previous content if any
+
+            topics.forEach(topic => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.onclick = () => showTopicDetail(topic.id);
+                card.innerHTML = `
+                    <div class="topic-icon">
+                        <svg viewBox="0 0 24 24">${icons[topic.icon]}</svg>
+                    </div>
+                    <h3 class="topic-title">${topic.title}</h3>
+                    <p class="topic-description">${topic.description}</p>
+                    <div class="learn-more">
+                        Learn More
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Show topic detail
+        function showTopicDetail(topicId) {
+            const content = topicContent[topicId];
+            if (!content) return;
+
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('topicDetailPage').classList.remove('hidden');
+            document.getElementById('detailTitle').textContent = content.title;
+
+            // Hero image
+            const heroContainer = document.getElementById('heroImageContainer');
+            heroContainer.innerHTML = content.image ? `<img src="${content.image}" alt="${content.title}">` : '';
+
+            // Accordion
+            const accordion = document.getElementById('accordionContainer');
+            accordion.innerHTML = '';
+
+            content.sections.forEach((section, index) => {
+                const item = document.createElement('div');
+                item.className = 'accordion-item';
+
+                const iconType = section.type === 'example' ? 'lightbulb' : 'info';
+                const iconColor = section.type === 'example' ? '#eab308' : '#764ba2';
+                const iconSvg = iconType === 'lightbulb' 
+                    ? '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>'
+                    : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>';
+
+                let contentHTML = '';
+
+                // Regular content
+                if (section.content) {
+                    section.content.forEach(text => {
+                        contentHTML += `<p>${text}</p>`;
+                    });
+                }
+
+                // Bullets
+                if (section.bullets) {
+                    contentHTML += '<ul>';
+                    section.bullets.forEach(bullet => {
+                        contentHTML += `
+                            <li>
+                                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                <span>${bullet}</span>
+                            </li>
+                        `;
+                    });
+                    contentHTML += '</ul>';
+                }
+
+                // Example
+                if (section.example) {
+                    contentHTML += `
+                        <div class="example-box">
+                            <div class="example-label">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="#92400e" fill="none" stroke-width="2">
+                                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
+                                </svg>
+                                Example:
+                            </div>
+                            <p>${section.example}</p>
+                        </div>
+                    `;
+                }
+
+                // Flow - Removed from this unit's content, but keeping logic just in case.
+                if (section.flow) {
+                    contentHTML += '<div class="flow-diagram">';
+                    section.flow.forEach((step, i) => {
+                        contentHTML += `<div class="flow-step">${step}</div>`;
+                        if (i < section.flow.length - 1) {
+                            contentHTML += '<div class="flow-arrow">→</div>';
+                        }
+                    });
+                    contentHTML += '</div>';
+                }
+
+                // Table
+                if (section.table) {
+                    const headers = Object.keys(section.table[0]);
+                    contentHTML += '<table class="data-table"><thead><tr>';
+                    headers.forEach(header => {
+                        contentHTML += `<th>${header}</th>`;
+                    });
+                    contentHTML += '</tr></thead><tbody>';
+                    section.table.forEach(row => {
+                        contentHTML += '<tr>';
+                        headers.forEach(header => {
+                            contentHTML += `<td>${row[header]}</td>`;
+                        });
+                        contentHTML += '</tr>';
+                    });
+                    contentHTML += '</tbody></table>';
+                }
+
+                // Note
+                if (section.note) {
+                    contentHTML += `
+                        <div class="note-box">
+                            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <p><strong>Note:</strong> ${section.note}</p>
+                        </div>
+                    `;
+                }
+
+                // Conclusion
+                if (section.conclusion) {
+                    contentHTML += `
+                        <div class="conclusion-box">
+                            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <p><strong>Conclusion:</strong> ${section.conclusion}</p>
+                        </div>
+                    `;
+                }
+
+                item.innerHTML = `
+                    <button class="accordion-trigger" onclick="toggleAccordion(${index})">
+                        <svg viewBox="0 0 24 24" stroke="${iconColor}" fill="none" stroke-width="2">
+                            ${iconSvg}
+                        </svg>
+                        <span>${section.heading}</span>
+                    </button>
+                    <div class="accordion-content" id="accordion-${index}">
+                        <div class="accordion-inner">
+                            ${contentHTML}
+                        </div>
+                    </div>
+                `;
+                accordion.appendChild(item);
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        // Show landing page
+        function showLandingPage() {
+            document.getElementById('landingPage').classList.remove('hidden');
+            document.getElementById('topicDetailPage').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Toggle accordion
+        function toggleAccordion(index) {
+            const content = document.getElementById(`accordion-${index}`);
+            content.classList.toggle('active');
+        }
+
+        // Scroll to topics
+        function scrollToTopics() {
+            document.getElementById('topics').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        initLandingPage();
+    </script>
+</body>
+</html>
